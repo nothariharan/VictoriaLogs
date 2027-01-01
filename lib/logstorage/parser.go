@@ -676,7 +676,8 @@ func (q *Query) cloneShallow() *Query {
 // CloneWithTimeFilter clones q at the given timestamp and adds _time:[start, end] filter to the cloned q.
 func (q *Query) CloneWithTimeFilter(timestamp, start, end int64) *Query {
 	qCopy := q.Clone(timestamp)
-	qCopy.AddTimeFilter(start, end)
+	qCopy.f = addTimeFilter(qCopy.f, start, end, qCopy.opts.timeOffset)
+	qCopy.initStatsRateFuncStepsNoSubqueries()
 	return qCopy
 }
 
